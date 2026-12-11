@@ -77,7 +77,7 @@ console.log(vars.MyVariable); // MyValue
 Additionally, you can add sections to the importmap using the `IServerVariablesService`:
 
 ```csharp
-serverVariablesService.SetSection("MySection", new Dictionary<string, string>
+serverVariablesService.SetSection("MySection", new Dictionary<string, dynamic>
 {
     { "MyVariable", "MyValue" }
 });
