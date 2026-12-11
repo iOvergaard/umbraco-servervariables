@@ -12,7 +12,11 @@ export class SvVariablesRepository extends UmbRepositoryBase {
    * @type {Promise<void>}
    */
   #initialized;
-  #isLoaded = false;
+
+  /**
+   * @type {Promise<void> | undefined}
+   */
+  #loading;
 
   constructor(host) {
     super(host);
@@ -24,42 +28,33 @@ export class SvVariablesRepository extends UmbRepositoryBase {
 
   /**
    * Requests all server variables
-   * @returns {Promise<Map<string, Map<string, *>>>}
+   * @returns {Promise<Record<string, Record<string, unknown>>>}
    */
   async requestAll() {
-    await this.#initialized;
-    if (!this.#isLoaded) {
-      await this.#loadData();
-    }
+    await this.#load();
     return this.#dataStore.getAll();
   }
 
   /**
    * Requests a section of server variables
    * @param section
-   * @returns {Promise<Map<string, *>>}
+   * @returns {Promise<Record<string, unknown> | undefined>}
    */
   async requestSection(section) {
-    await this.#initialized;
-    if (!this.#isLoaded) {
-      await this.#loadData();
-    }
+    await this.#load();
     return this.#dataStore.getSection(section);
   }
 
-  async #loadData() {
-    try {
-      const data = await makeRequest(this._host, '/umbraco/servervariables/api/v1', 'GET');
-      this.#dataStore.setData(data);
-    } catch (error) {
-      return {
-        data: {
-          total: 0,
-          items: []
-        },
-        error: new Error(`Failed to get sv-repository variables: ${error.message}`),
-      }
-    }
+  // Loads once and shares the request; a failed load rejects and is tried again on the next request.
+  #load() {
+    this.#loading ??= this.#initialized
+      .then(() => makeRequest(this._host, '/umbraco/servervariables/api/v1', 'GET'))
+      .then((data) => this.#dataStore.setData(data))
+      .catch((error) => {
+        this.#loading = undefined;
+        throw new Error(`Failed to get the server variables: ${error.message}`);
+      });
+    return this.#loading;
   }
 }
 

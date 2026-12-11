@@ -3,10 +3,10 @@ import { SV_VARIABLES_STORE } from './variables-store.token.js';
 
 export class SvVariablesStore extends UmbContextBase {
   /**
-   * The data store for server variables
-   * @type {Map<string, Map<string, unknown>>}
+   * The server variables by section, as the API returns them
+   * @type {Record<string, Record<string, unknown>>}
    */
-  #data = new Map();
+  #data = {};
 
   constructor(host) {
     super(host, SV_VARIABLES_STORE)
@@ -15,15 +15,15 @@ export class SvVariablesStore extends UmbContextBase {
   /**
    * Gets a section of server variables
    * @param {string} section The section to get
-   * @returns {Map<string, unknown>}
+   * @returns {Record<string, unknown> | undefined}
    */
   getSection(section) {
-    return this.#data.get(section);
+    return this.#data[section];
   }
 
   /**
    * Gets all server variables
-   * @returns {Map<string, Map<string, unknown>>}
+   * @returns {Record<string, Record<string, unknown>>}
    */
   getAll() {
     return this.#data;

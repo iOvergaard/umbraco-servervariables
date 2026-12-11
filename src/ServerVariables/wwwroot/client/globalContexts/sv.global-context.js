@@ -9,8 +9,8 @@ export class SvGlobalContext extends UmbContextBase {
   }
 
   /**
-   * Gets all server variables
-   * @returns {Promise<Map<string, Map<string, *>>>}
+   * Gets all server variables, by section
+   * @returns {Promise<Record<string, Record<string, unknown>>>}
    */
   getAll() {
     return this.#repository.requestAll();
@@ -18,8 +18,8 @@ export class SvGlobalContext extends UmbContextBase {
 
   /**
    * Gets a section of server variables
-   * @param section
-   * @returns {Promise<Map<string, *>>}
+   * @param section The section, e.g. 'index'
+   * @returns {Promise<Record<string, unknown> | undefined>}
    */
   getSection(section) {
     return this.#repository.requestSection(section);

@@ -7,12 +7,15 @@ You can consume a context to access the server variables in the backoffice. This
 In any backoffice component, you can now import the server variables where you need them by accessing global context directly:
 
 ```javascript
-this.consumeContext('ServerVariablesContext', (context) => {
-    console.log('MyVariable', context.index.MyVariable); // MyValue
+this.consumeContext('ServerVariablesContext', async (context) => {
+    const vars = await context.getSection('index');
+    console.log('MyVariable', vars.MyVariable); // MyValue
 });
 ```
 
-This will log `MyValue` to the console.
+This will log `MyValue` to the console. `getAll()` gives every section, by name.
+
+The variables are loaded once, the first time you ask, and kept for the rest of the backoffice session. If loading fails, the promise rejects and the next call tries again.
 
 This can be used in any Backoffice component that extends `UmbLitElement` or `UmbElementMixin` and therefore is a host element.
 
