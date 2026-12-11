@@ -66,20 +66,24 @@ export class SvCollectionView extends UmbLitElement {
           },
           {
             columnAlias: 'value',
-            value: item.value
+            value: this.#formatValue(item.value)
           },
           {
             columnAlias: 'section',
             value: item.section
           },
-          // TODO: Umbraco 15.4.0
-          /*{
+          {
             columnAlias: 'actions',
-            value: html`<uui-copy-text-button .text="${item.key}" label="Copy key"></uui-copy-text-button>`
-          }*/
+            value: html`<uui-button-copy-text .text=${item.key} label="Copy key"></uui-button-copy-text>`
+          }
         ]
       }
     })
+  }
+
+  // Objects and arrays would otherwise show as [object Object].
+  #formatValue(value) {
+    return value !== null && typeof value === 'object' ? JSON.stringify(value) : value;
   }
 
   static styles = [
