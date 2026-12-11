@@ -1,5 +1,4 @@
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Options;
 using ServerVariables.Models;
 using ServerVariables.Services;
 using Umbraco.Cms.Core;
@@ -11,6 +10,7 @@ namespace ServerVariables.UnitTest;
 public class ServerVariablesServiceTest
 {
     private ServerVariablesService _serverVariablesService;
+    private TestOptionsMonitor<ServerVariablesOptions> _options;
 
     [SetUp]
     public void Setup()
@@ -20,14 +20,12 @@ public class ServerVariablesServiceTest
             .AddJsonFile("test_appsettings.json")
             .Build();
 
-        IOptions<ServerVariablesOptions> options =
-            Options.Create(
-                configuration
-                    .GetSection(Constants.ServerVariablesSection)
-                    .Get<ServerVariablesOptions>()
-            )!;
+        _options = new TestOptionsMonitor<ServerVariablesOptions>(
+            configuration
+                .GetSection(Constants.ServerVariablesSection)
+                .Get<ServerVariablesOptions>()!);
 
-        _serverVariablesService = new ServerVariablesService(options);
+        _serverVariablesService = new ServerVariablesService(_options);
     }
 
     [Test]
@@ -160,7 +158,7 @@ public class ServerVariablesServiceTest
             Assert.That(result.Success, Is.True);
             Assert.That(result.Result, Is.Not.Null);
             Assert.That(result.Result, Is.Not.Empty);
-            Assert.That(totalNumberOfItems, Is.EqualTo(3));
+            Assert.That(totalNumberOfItems, Is.EqualTo(4));
         });
     }
 
@@ -184,7 +182,7 @@ public class ServerVariablesServiceTest
             Assert.That(result.Result, Is.Not.Null);
             Assert.That(result.Result, Is.Not.Empty);
             Assert.That(result.Result!.Count, Is.EqualTo(1));
-            Assert.That(totalNumberOfItems, Is.EqualTo(3));
+            Assert.That(totalNumberOfItems, Is.EqualTo(4));
         });
     }
 

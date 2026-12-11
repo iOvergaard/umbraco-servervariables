@@ -30,4 +30,15 @@ public class ServerVariablesApiControllerBase : ControllerBase
             Type = "Error",
         });
     }
+
+    protected BadRequestObjectResult InvalidOrderByProblem()
+    {
+        return BadRequest(new ProblemDetails
+        {
+            Title = "Invalid orderBy",
+            Detail = "orderBy must be key, value or section",
+            Status = StatusCodes.Status400BadRequest,
+            Type = "Error",
+        });
+    }
 }

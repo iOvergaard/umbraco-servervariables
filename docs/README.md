@@ -40,9 +40,9 @@ The package is configured using the `appsettings.json` file in your project. The
 }
 ```
 
-- **Namespace** - This is the namespace that the variables will be available under in the frontend through the importmap. For example, if you set this to `myVars`, you will import the variables like this: `import vars from 'myVars';`. |
+- **Namespace** - This is the namespace that the variables will be available under in the frontend through the importmap. For example, if you set this to `myVars`, you will import the variables like this: `import vars from 'myVars';`. It is read at startup, so restart the site after changing it. |
 - **CacheHeader** - This is the cache header value that will be set on the importmap. This is useful if you want to cache the importmap. By default, it is set to `no-cache, no-store, must-revalidate`, which tells the browser to not cache anything. |
-- **Values** - This is a dictionary of variables that you want to expose to the frontend. The key is the variable name, and the value is the variable value. |
+- **Values** - This is a dictionary of variables that you want to expose to the frontend. The key is the variable name, and the value is the variable value. Changes apply without a restart. |
 
 ## Usage
 

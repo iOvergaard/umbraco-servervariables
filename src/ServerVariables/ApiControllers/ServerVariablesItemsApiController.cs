@@ -39,6 +39,7 @@ public class ServerVariablesItemsApiController(IServerVariablesService serverVar
                         .WithTitle("Failed to get server variables")
                         .Build())),
                 CollectionOperationStatus.InvalidSkipTake => SkipTakeToPagingProblem(),
+                CollectionOperationStatus.InvalidOrderBy => InvalidOrderByProblem(),
                 _ => new ObjectResult("An error occurred")
             };
         }

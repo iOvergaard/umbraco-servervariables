@@ -18,6 +18,10 @@ Add the following to your `appsettings.json`:
 }
 ```
 
+Changes to the values apply without a restart.
+
+Values from `appsettings.json` reach JavaScript as strings: `19` becomes `"19"` and `true` becomes `"true"`, as with any .NET configuration. To keep numbers and booleans, set them with the options pattern or the `IServerVariablesService` instead (see [Usage with IServerVariablesService](02-csharp.md)).
+
 ## Usage
 
 The variables will be available in any Backoffice component under the namespace you set in the configuration:

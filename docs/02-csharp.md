@@ -90,3 +90,7 @@ import mySection from 'vars/MySection.js';
 
 console.log(mySection.MyVariable); // MyValue
 ```
+
+Section names ignore case, so `vars/mysection.js` gives the same variables. A section that has no variables is served as an empty object.
+
+`SetSection` only adds a new section: if one with that name exists, it returns `false` and leaves it as it is. Use `SetVariable("MyVariable", "MyValue", "MySection")` to add to a section or overwrite a variable in it.
