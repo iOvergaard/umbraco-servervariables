@@ -23,7 +23,7 @@ Add the following to your `appsettings.json`:
 The variables will be available in any Backoffice component under the namespace you set in the configuration:
 
 ```javascript
-import { MyVariable } from 'vars';
+import vars from 'vars';
 
-console.log(MyVariable); // MyValue
+console.log(vars.MyVariable); // MyValue
 ```
