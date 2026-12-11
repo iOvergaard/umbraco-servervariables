@@ -10,7 +10,7 @@ namespace ServerVariables.ApiControllers;
 public class ServerVariablesAllApiController(IServerVariablesService serverVariablesService) : ServerVariablesApiControllerBase
 {
     [HttpGet]
-    [ProducesResponseType(typeof(Dictionary<string, dynamic>), StatusCodes.Status200OK, "application/json")]
+    [ProducesResponseType(typeof(Dictionary<string, Dictionary<string, object>>), StatusCodes.Status200OK, "application/json")]
     public IActionResult All(CancellationToken cancellationToken)
     {
         Dictionary<string, Dictionary<string, dynamic>> serverVariables = serverVariablesService.GetAll();
