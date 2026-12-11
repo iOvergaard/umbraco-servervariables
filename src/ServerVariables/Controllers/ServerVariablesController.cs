@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 using ServerVariables.Services;
-using StackExchange.Profiling.Internal;
+using System.Text.Json;
 
 namespace ServerVariables.Controllers;
 
@@ -17,6 +17,6 @@ public class ServerVariablesController(
         Response.Headers.CacheControl = options.CurrentValue.CacheHeader;
 
         Dictionary<string, dynamic> serverVariables = serverVariablesService.GetSection(sectionName);
-        return Content($"export default {serverVariables.ToJson()};");
+        return Content($"export default {JsonSerializer.Serialize(serverVariables)};");
     }
 }
