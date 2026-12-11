@@ -1,0 +1,22 @@
+version: 2
+updates:
+  # The Umbraco references are the lowest version each release line supports, so they are raised by hand.
+  - package-ecosystem: nuget
+    directory: /src
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "Umbraco.*"
+
+  - package-ecosystem: nuget
+    directory: /src
+    target-branch: v1/dev
+    schedule:
+      interval: monthly
+    ignore:
+      - dependency-name: "Umbraco.*"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

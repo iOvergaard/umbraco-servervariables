@@ -10,6 +10,13 @@
   </PropertyGroup>
 
   <PropertyGroup>
+    <!-- The package is built against the lowest Umbraco it supports; CI also tests a newer one with -p:UmbracoVersion. -->
+    <UmbracoVersion Condition="'$(UmbracoVersion)' == ''">18.1.0</UmbracoVersion>
+    <!-- Umbraco 19 targets .NET 11. -->
+    <TargetFramework Condition="$(UmbracoVersion.StartsWith('19'))">net11.0</TargetFramework>
+  </PropertyGroup>
+
+  <PropertyGroup>
     <Product>Umbraco.Community.ServerVariables</Product>
     <PackageId>Umbraco.Community.ServerVariables</PackageId>
     <Title>Server Variables</Title>
@@ -31,10 +38,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Umbraco.Cms.Api.Common" Version="18.1.0" />
-    <PackageReference Include="Umbraco.Cms.Api.Management" Version="18.1.0" />
-    <PackageReference Include="Umbraco.Cms.Web.Website" Version="18.1.0" />
-    <PackageReference Include="Umbraco.Cms.Web.Common" Version="18.1.0" />
+    <PackageReference Include="Umbraco.Cms.Api.Common" Version="$(UmbracoVersion)" />
+    <PackageReference Include="Umbraco.Cms.Api.Management" Version="$(UmbracoVersion)" />
+    <PackageReference Include="Umbraco.Cms.Web.Website" Version="$(UmbracoVersion)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="$(UmbracoVersion)" />
   </ItemGroup>
 
 </Project>

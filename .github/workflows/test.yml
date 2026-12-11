@@ -29,3 +29,21 @@ jobs:
 
       - name: Build & Pack
         run: dotnet pack src/ServerVariables/ServerVariables.csproj -c Release
+
+  # The package is built against the lowest Umbraco it supports. This also tests it against the newest 19.x,
+  # so an API that a later Umbraco changes or removes shows up here before a user reports it.
+  latest-umbraco:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 11.x
+
+      - name: Test against the newest Umbraco 19
+        run: dotnet test ServerVariables.UnitTest -c Release -p:UmbracoVersion="19.*"
+        working-directory: src

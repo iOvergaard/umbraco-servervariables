@@ -2,6 +2,8 @@
 
     <PropertyGroup>
         <TargetFramework>net10.0</TargetFramework>
+        <!-- Follows the package when CI builds it for Umbraco 19, which targets .NET 11. -->
+        <TargetFramework Condition="$(UmbracoVersion.StartsWith('19'))">net11.0</TargetFramework>
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
 
