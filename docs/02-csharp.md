@@ -67,9 +67,9 @@ If you add variables through the service after the pipeline has run, you can use
 In any Backoffice component, you can now import the server variables where you need them:
 
 ```javascript
-import { MyVariable } from 'vars';
+import vars from 'vars';
 
-console.log(MyVariable); // MyValue
+console.log(vars.MyVariable); // MyValue
 ```
 
 ## Sections
@@ -86,7 +86,7 @@ serverVariablesService.SetSection("MySection", new Dictionary<string, string>
 The section will be available in the frontend under the namespace you set in the configuration:
 
 ```javascript
-import { MyVariable } from 'vars/MySection.js';
+import mySection from 'vars/MySection.js';
 
-console.log(MyVariable); // MyValue
+console.log(mySection.MyVariable); // MyValue
 ```
